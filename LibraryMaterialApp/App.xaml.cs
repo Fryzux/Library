@@ -1,0 +1,1 @@
+using System.Windows; namespace LibraryMaterialApp { public partial class App : Application { } }
