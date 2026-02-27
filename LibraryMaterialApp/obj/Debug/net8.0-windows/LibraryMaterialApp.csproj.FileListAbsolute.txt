@@ -111,6 +111,9 @@ C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\bin\Debug
 C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\bin\Debug\net8.0-windows\runtimes\win-x64\native\e_sqlite3.dll
 C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\bin\Debug\net8.0-windows\runtimes\win-x86\native\e_sqlite3.dll
 C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\LibraryMaterialApp.csproj.AssemblyReference.cache
+C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\Views\BookWindow.baml
+C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\App.baml
+C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\Views\BookWindow.g.cs
 C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\Views\MainWindow.g.cs
 C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\App.g.cs
 C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\GeneratedInternalTypeHelper.g.cs
@@ -122,6 +125,7 @@ C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug
 C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\LibraryMaterialApp.AssemblyInfoInputs.cache
 C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\LibraryMaterialApp.AssemblyInfo.cs
 C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\LibraryMaterialApp.csproj.CoreCompileInputs.cache
+C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\LibraryMaterialApp.sourcelink.json
 C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\LibraryM.4A0ED482.Up2Date
 C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\LibraryMaterialApp.dll
 C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\obj\Debug\net8.0-windows\refint\LibraryMaterialApp.dll

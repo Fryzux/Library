@@ -1,0 +1,8 @@
+﻿C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\Models\LibraryModels.cs(19,66): error CS1061: 'ICollection<Author>' does not contain a definition for 'Select' and no accessible extension method 'Select' accepting a first argument of type 'ICollection<Author>' could be found (are you missing a using directive or an assembly reference?) [C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\LibraryMaterialApp_ykhpqk02_wpftmp.csproj]
+C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\Models\LibraryModels.cs(22,64): error CS1061: 'ICollection<Genre>' does not contain a definition for 'Select' and no accessible extension method 'Select' accepting a first argument of type 'ICollection<Genre>' could be found (are you missing a using directive or an assembly reference?) [C:\Users\nolik\Desktop\LibraryMaterialApp_IdealPlus\LibraryMaterialApp\LibraryMaterialApp_ykhpqk02_wpftmp.csproj]
+
+Build FAILED.
+    20 Warning(s)
+    2 Error(s)
+
+Time Elapsed 00:00:01.65

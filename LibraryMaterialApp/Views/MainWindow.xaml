@@ -3,37 +3,68 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:vm="clr-namespace:LibraryMaterialApp.ViewModels"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
-    Title="Библиотека IDEAL+" Height="600" Width="900">
+    TextElement.Foreground="{DynamicResource MaterialDesignBody}"
+    TextElement.FontWeight="Regular"
+    TextElement.FontSize="13"
+    TextOptions.TextFormattingMode="Ideal"
+    TextOptions.TextRenderingMode="Auto"
+    Background="{DynamicResource MaterialDesignPaper}"
+    FontFamily="{DynamicResource MaterialDesignDefaultFont}"
+    Title="Библиотека IDEAL+" Height="650" Width="1000"
+    WindowStartupLocation="CenterScreen">
 
  <Window.DataContext>
    <vm:MainViewModel/>
  </Window.DataContext>
 
- <StackPanel Margin="20">
+ <Grid Margin="20">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
 
-  <TextBox Width="300"
-           Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
-           materialDesign:HintAssist.Hint="Поиск с автоподсказкой"/>
+    <!-- Header -->
+    <TextBlock Text="Управление библиотекой" FontSize="26" FontWeight="Bold" Margin="0,0,0,20"/>
 
-  <ListBox ItemsSource="{Binding Suggestions}"
-           Height="80"
-           Margin="0,5"/>
+  <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,20">
+      <ComboBox Width="250" materialDesign:HintAssist.Hint="Поиск книг..."
+               IsEditable="True"
+               ItemsSource="{Binding Suggestions}"
+               Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+               Margin="0,0,15,0" Style="{StaticResource MaterialDesignFloatingHintComboBox}"/>
+      
+      <ComboBox Width="180" materialDesign:HintAssist.Hint="Фильтр по жанру" 
+                ItemsSource="{Binding Genres}" SelectedItem="{Binding SelectedGenreFilter}" 
+                DisplayMemberPath="Name" Margin="0,0,15,0" Style="{StaticResource MaterialDesignFloatingHintComboBox}" />
 
-  <DataGrid ItemsSource="{Binding Books}"
-            SelectedItem="{Binding SelectedBook}"
-            AutoGenerateColumns="True"
-            Margin="0,20"/>
+      <ComboBox Width="180" materialDesign:HintAssist.Hint="Фильтр по автору" 
+                ItemsSource="{Binding Authors}" SelectedItem="{Binding SelectedAuthorFilter}" 
+                DisplayMemberPath="LastName" Margin="0,0,15,0" Style="{StaticResource MaterialDesignFloatingHintComboBox}" />
 
-  <StackPanel Orientation="Horizontal">
-    <Button Content="Добавить"
-            Command="{Binding AddCommand}"
-            Margin="0,0,10,0"/>
-    <Button Content="Сохранить изменения"
-            Command="{Binding SaveCommand}"
-            Margin="0,0,10,0"/>
-    <Button Content="Удалить"
-            Command="{Binding DeleteCommand}"/>
+      <Button Content="Сбросить фильтры" Command="{Binding ClearFiltersCommand}" Style="{StaticResource MaterialDesignFlatButton}" Foreground="Gray" Margin="10,12,0,0"/>
   </StackPanel>
 
- </StackPanel>
+  <DataGrid Grid.Row="2" ItemsSource="{Binding Books}"
+            SelectedItem="{Binding SelectedBook}"
+            AutoGenerateColumns="False" IsReadOnly="True"
+            Margin="0,0,0,20" Background="White">
+      <DataGrid.Columns>
+          <DataGridTextColumn Header="Название" Binding="{Binding Title}" Width="*" />
+          <DataGridTextColumn Header="Авторы" Binding="{Binding AuthorsString}" Width="2*" />
+          <DataGridTextColumn Header="Жанры" Binding="{Binding GenresString}" Width="1.5*" />
+          <DataGridTextColumn Header="Год" Binding="{Binding PublishYear}" Width="Auto" />
+          <DataGridTextColumn Header="ISBN" Binding="{Binding ISBN}" Width="Auto" />
+          <DataGridTextColumn Header="На складе" Binding="{Binding QuantityInStock}" Width="Auto" />
+      </DataGrid.Columns>
+  </DataGrid>
+
+  <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+    <Button Content="Добавить книгу" Command="{Binding AddCommand}" Margin="0,0,15,0" />
+    <Button Content="Редактировать" Command="{Binding EditCommand}" Margin="0,0,15,0" Style="{StaticResource MaterialDesignOutlinedButton}" />
+    <Button Content="Удалить" Command="{Binding DeleteCommand}" Style="{StaticResource MaterialDesignOutlinedButton}" Foreground="Red" BorderBrush="Red" />
+  </StackPanel>
+
+ </Grid>
 </Window>
