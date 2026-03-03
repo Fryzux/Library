@@ -5,11 +5,14 @@
         TextElement.Foreground="{DynamicResource MaterialDesignBody}"
         Background="{DynamicResource MaterialDesignPaper}"
         FontFamily="{DynamicResource MaterialDesignDefaultFont}"
-        Title="Сведения о книге" Height="550" Width="400"
+        Title="Сведения о книге" Height="650" Width="400"
         WindowStartupLocation="CenterScreen">
     <StackPanel Margin="20">
         <TextBox materialDesign:HintAssist.Hint="Название книги"
                  Text="{Binding Book.Title, UpdateSourceTrigger=PropertyChanged}" 
+                 PreviewTextInput="TitleValidationTextBox"
+                 DataObject.Pasting="TitleTextBoxPasting"
+                 MaxLength="200"
                  Margin="0,0,0,15" Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
         
         <TextBlock Text="Авторы (можно выбрать несколько):" Margin="0,0,0,5" Foreground="Gray"/>
@@ -19,6 +22,7 @@
         <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
             <TextBox materialDesign:HintAssist.Hint="Новый автор (введите Имя Фамилия)"
                      Text="{Binding NewAuthorName, UpdateSourceTrigger=PropertyChanged}" 
+                     MaxLength="100"
                      Width="320" Margin="0,0,10,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
             <Button Content="+" Command="{Binding AddNewAuthorCommand}" Width="40" Padding="0" ToolTip="Добавить автора в базу"/>
         </StackPanel>
@@ -30,20 +34,30 @@
         <StackPanel Orientation="Horizontal" Margin="0,0,0,15">
             <TextBox materialDesign:HintAssist.Hint="Новый жанр"
                      Text="{Binding NewGenreName, UpdateSourceTrigger=PropertyChanged}" 
+                     MaxLength="100"
                      Width="320" Margin="0,0,10,0" Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
             <Button Content="+" Command="{Binding AddNewGenreCommand}" Width="40" Padding="0" ToolTip="Добавить жанр в базу"/>
         </StackPanel>
 
         <TextBox materialDesign:HintAssist.Hint="Год издания"
                  Text="{Binding Book.PublishYear, UpdateSourceTrigger=PropertyChanged}" 
+                 PreviewTextInput="NumberValidationTextBox"
+                 DataObject.Pasting="TextBoxPasting"
+                 MaxLength="4"
                  Margin="0,0,0,15" Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
 
         <TextBox materialDesign:HintAssist.Hint="ISBN"
                  Text="{Binding Book.ISBN, UpdateSourceTrigger=PropertyChanged}" 
+                 PreviewTextInput="IsbnValidationTextBox"
+                 DataObject.Pasting="TextBoxPasting"
+                 MaxLength="20"
                  Margin="0,0,0,15" Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
 
         <TextBox materialDesign:HintAssist.Hint="Количество на складе"
                  Text="{Binding Book.QuantityInStock, UpdateSourceTrigger=PropertyChanged}" 
+                 PreviewTextInput="NumberValidationTextBox"
+                 DataObject.Pasting="TextBoxPasting"
+                 MaxLength="6"
                  Margin="0,0,0,25" Style="{StaticResource MaterialDesignFloatingHintTextBox}" />
 
         <Button Content="Сохранить" Click="SaveButton_Click" Height="40"/>

@@ -1,4 +1,5 @@
 using LibraryMaterialApp.Models;
+using System;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
@@ -73,38 +74,95 @@ namespace LibraryMaterialApp.ViewModels
         {
             if (string.IsNullOrWhiteSpace(NewAuthorName)) return;
             
-            var formattedName = CapitalizeWords(NewAuthorName);
-            var parts = formattedName.Split(' ');
+            var formattedName = CapitalizeWords(NewAuthorName.Trim());
+            var parts = formattedName.Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
+            
+            if (parts.Length < 2)
+            {
+                MessageBox.Show("Пожалуйста, введите Имя и Фамилию автора через пробел.", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             var firstName = parts[0];
-            var lastName = parts.Length > 1 ? string.Join(" ", parts.Skip(1)) : "";
+            var lastName = string.Join(" ", parts.Skip(1));
+
+            using var db = new LibraryContext();
+            
+            // Check if author already exists
+            if (db.Authors.Any(a => a.FirstName.ToLower() == firstName.ToLower() && a.LastName.ToLower() == lastName.ToLower()))
+            {
+                MessageBox.Show("Такой автор уже существует в базе!", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
 
             var newAuthor = new Author { FirstName = firstName, LastName = lastName };
 
-            using var db = new LibraryContext();
             db.Authors.Add(newAuthor);
             db.SaveChanges();
 
             Authors.Add(newAuthor);
             NewAuthorName = string.Empty;
+            
+            MessageBox.Show($"Автор {firstName} {lastName} успешно добавлен.", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void AddNewGenre(object obj)
         {
             if (string.IsNullOrWhiteSpace(NewGenreName)) return;
 
-            var formattedName = CapitalizeWords(NewGenreName);
+            var formattedName = CapitalizeWords(NewGenreName.Trim());
+            
+            using var db = new LibraryContext();
+            
+            if (db.Genres.Any(g => g.Name.ToLower() == formattedName.ToLower()))
+            {
+                MessageBox.Show("Такой жанр уже существует в базе!", "Внимание", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             var newGenre = new Genre { Name = formattedName };
 
-            using var db = new LibraryContext();
             db.Genres.Add(newGenre);
             db.SaveChanges();
 
             Genres.Add(newGenre);
             NewGenreName = string.Empty;
+            
+            MessageBox.Show($"Жанр «{formattedName}» успешно добавлен.", "Успех", MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
         private void Save(object parameter)
         {
+            if (string.IsNullOrWhiteSpace(Book.Title))
+            {
+                MessageBox.Show("Название книги не может быть пустым!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            var title = Book.Title.Trim();
+            if (title.Length > 0)
+            {
+                Book.Title = char.ToUpper(title[0]) + (title.Length > 1 ? title.Substring(1).ToLower() : "");
+            }
+
+            if (SelectedAuthors.Count == 0)
+            {
+                MessageBox.Show("Пожалуйста, выберите хотя бы одного автора из списка!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (SelectedGenres.Count == 0)
+            {
+                MessageBox.Show("Пожалуйста, выберите хотя бы один жанр из списка!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            if (Book.PublishYear <= 0 || Book.PublishYear > DateTime.Now.Year)
+            {
+                MessageBox.Show($"Год издания должен быть от 1 до {DateTime.Now.Year}!", "Ошибка", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
             if (parameter is Window window)
             {
                 window.DialogResult = true;

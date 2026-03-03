@@ -150,7 +150,11 @@ namespace LibraryMaterialApp.ViewModels
             var query = db.Books.Include(b => b.Authors).Include(b => b.Genres).AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(SearchText))
-                query = query.Where(b => b.Title.Contains(SearchText));
+            {
+                // Убираем лишние пробелы из поиска (оставляем только по одному пробелу между словами)
+                string safeSearchText = string.Join(" ", SearchText.Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries));
+                query = query.Where(b => b.Title.Contains(safeSearchText));
+            }
 
             if (SelectedAuthorFilter != null)
                 query = query.Where(b => b.Authors.Any(a => a.Id == SelectedAuthorFilter.Id));
@@ -190,6 +194,22 @@ namespace LibraryMaterialApp.ViewModels
             {
                 using var db = new LibraryContext();
                 
+                string titleLower = newBook.Title?.Trim().ToLower() ?? "";
+                string isbnTrimmed = newBook.ISBN?.Trim();
+                
+                bool isDuplicate = db.Books.Any(b => b.Title.ToLower() == titleLower && b.PublishYear == newBook.PublishYear);
+                
+                if (!string.IsNullOrWhiteSpace(isbnTrimmed))
+                {
+                     isDuplicate = isDuplicate || db.Books.Any(b => b.ISBN == isbnTrimmed);
+                }
+
+                if (isDuplicate)
+                {
+                    System.Windows.MessageBox.Show("Такая книга уже существует в библиотеке!", "Внимание", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+                    return;
+                }
+
                 foreach (var author in vm.SelectedAuthors)
                     db.Entry(author).State = EntityState.Unchanged;
                 foreach (var genre in vm.SelectedGenres)
@@ -221,6 +241,22 @@ namespace LibraryMaterialApp.ViewModels
 
             if (window.ShowDialog() == true)
             {
+                string titleLower = trackedBook.Title?.Trim().ToLower() ?? "";
+                string isbnTrimmed = trackedBook.ISBN?.Trim();
+                
+                bool isDuplicate = dbContext.Books.Any(b => b.Id != trackedBook.Id && b.Title.ToLower() == titleLower && b.PublishYear == trackedBook.PublishYear);
+                
+                if (!string.IsNullOrWhiteSpace(isbnTrimmed))
+                {
+                     isDuplicate = isDuplicate || dbContext.Books.Any(b => b.Id != trackedBook.Id && b.ISBN == isbnTrimmed);
+                }
+
+                if (isDuplicate)
+                {
+                    System.Windows.MessageBox.Show("Такая книга уже существует в библиотеке!", "Внимание", System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Warning);
+                    return;
+                }
+
                 trackedBook.Authors.Clear();
                 foreach (var author in vm.SelectedAuthors)
                 {
@@ -243,14 +279,24 @@ namespace LibraryMaterialApp.ViewModels
         private void DeleteBook(object obj)
         {
             if (SelectedBook == null) return;
-            using var db = new LibraryContext();
-            var book = db.Books.Find(SelectedBook.Id);
-            if (book != null)
+
+            var result = System.Windows.MessageBox.Show(
+                $"Вы уверены, что хотите удалить книгу «{SelectedBook.Title}»?",
+                "Подтверждение удаления",
+                System.Windows.MessageBoxButton.YesNo,
+                System.Windows.MessageBoxImage.Question);
+
+            if (result == System.Windows.MessageBoxResult.Yes)
             {
-                db.Books.Remove(book);
-                db.SaveChanges();
+                using var db = new LibraryContext();
+                var book = db.Books.Find(SelectedBook.Id);
+                if (book != null)
+                {
+                    db.Books.Remove(book);
+                    db.SaveChanges();
+                }
+                LoadBooks();
             }
-            LoadBooks();
         }
 
         public event PropertyChangedEventHandler PropertyChanged;
